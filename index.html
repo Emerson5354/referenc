@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Referências — Trabalho</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f172a; --card:#0b1220; --accent:#7c3aed; --glass: rgba(255,255,255,0.04);
+      --muted: #9aa4bf; --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      margin:0; background:linear-gradient(180deg,#071129 0%, #07182b 60%); color:#e6eef8; -webkit-font-smoothing:antialiased;
+      padding:40px; display:flex; align-items:center; justify-content:center; min-height:100vh;
+    }
+    .wrap{width:100%; max-width:960px}
+    header{display:flex; gap:16px; align-items:center; margin-bottom:22px}
+    .logo{width:64px; height:64px; border-radius:12px; background:linear-gradient(135deg,var(--accent),#06b6d4); display:flex; align-items:center; justify-content:center; font-weight:700; box-shadow:0 6px 30px rgba(124,58,237,0.18)}
+    h1{font-size:20px; margin:0}
+    p.lead{margin:0; color:var(--muted); font-size:13px}
+
+    .controls{display:flex; gap:8px; margin-bottom:18px}
+    .search{flex:1}
+    input[type=search]{width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.04); background:var(--card); color:inherit}
+    .btn{background:var(--accent); border:none; color:white; padding:10px 14px; border-radius:10px; cursor:pointer; font-weight:600}
+    .btn.ghost{background:transparent; border:1px solid rgba(255,255,255,0.06)}
+
+    .grid{display:grid; grid-template-columns:1fr; gap:12px}
+    @media(min-width:820px){ .grid{grid-template-columns:1fr 1fr} }
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:16px; border-radius:var(--radius); box-shadow: 0 6px 18px rgba(2,6,23,0.6); border:1px solid rgba(255,255,255,0.03)}
+    .ref-title{font-weight:600; font-size:14px; margin-bottom:6px}
+    .ref-meta{font-size:13px; color:var(--muted); margin-bottom:8px}
+    .ref-link{display:inline-block; font-size:13px; color:#bfe9ff; text-decoration:none; word-break:break-word}
+    .placeholder{opacity:0.6}
+
+    .actions{display:flex; gap:8px; margin-top:8px}
+    .small{font-size:13px; padding:8px 10px}
+    footer{margin-top:18px; color:var(--muted); font-size:13px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">R</div>
+      <div>
+        <h1>Referências — Trabalho</h1>
+      </div>
+    </header>
+
+
+    <div id="refs" class="grid">
+
+      <div class="card">
+        <div class="ref-title">SILVA, Kamila. (2020)</div>
+        <div class="ref-meta">Revisão Integrativa Sobre o Uso de Metodologias Ativas em Aulas de Biologia no Ensino Médio. Trabalho de conclusão de curso - Ciências Biológicas, Pontifícia Universidade Católica de Goiás - Goiânia, 2020.</div>
+      </div>
+
+      <div class="card">
+        <div class="ref-title">FIORELLA, L.; MAYER, R. E. (2013)</div>
+        <div class="ref-meta">The relative benefits of learning by teaching and teaching expectancy. Contemporary educational psychology, v. 38, n. 4, p. 281–288, 2013.</div>
+      </div>
+
+      <div class="card">
+        <div class="ref-title">DA SILVA, A. M. et al. (2016)</div>
+        <div class="ref-meta">O ensino de Ciências Biológicas - uma experiência teórico-prática com alunos do ensino médio de escolas públicas. Revista Brasileira de Extensão Universitária, v. 7, n. 2, p. 99-104, 2016.</div>
+        <a class="ref-link" href="https://periodicos.uffs.edu.br/index.php/RBEU/article/view/3086/pdf" target="_blank">https://periodicos.uffs.edu.br/index.php/RBEU/article/view/3086/pdf</a>
+      </div>
+
+      <div class="card">
+        <div class="ref-title">SILVA, A. S. et al. (2022)</div>
+        <div class="ref-meta">Avaliação de modelos 3D como recurso educacional para o ensino de Biologia: uma revisão da literatura. Revista de Ensino de Ciências e Matemática, v. 13, n. 2, p. 1–28, 28 abr. 2022.</div>
+      </div>
+
+      <div class="card">
+        <div class="ref-title">VASCONCELOS, J. C. et al. (2021)</div>
+        <div class="ref-meta">Infraestrutura escolar e investimentos públicos em Educação no Brasil: a importância para o desempenho educacional. Ensaio, v. 29, n. 113, p. 874–898, 2021.</div>
+      </div>
+
+      <div class="card">
+        <div class="ref-title">LIMA, K. E. C.; VASCONCELOS, S. D. (2006)</div>
+        <div class="ref-meta">Análise da metodologia de ensino de ciências nas escolas da rede municipal de Recife. Ensaio, v. 14, n. 52, p. 397–412, 2006.</div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function filterRefs(){
+      const q = document.getElementById('q').value.toLowerCase();
+      document.querySelectorAll('#refs .card').forEach(card=>{
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(q) ? 'block' : 'none';
+      })
+    }
+
+    // Allow editing placeholder links inline
+    document.querySelectorAll('.ref-link.placeholder').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const url = prompt('Cole o link da referência (URL):', a.dataset.href || '');
+        if(url){
+          a.href = url; a.dataset.href = url; a.classList.remove('placeholder'); a.textContent = url;
+        }
+      })
+    })
+
+    function copyLinks(){
+      const links = Array.from(document.querySelectorAll('.ref-link')).map(a=>a.href || a.dataset.href || '').filter(x=>x);
+      if(links.length===0){ alert('Nenhum link disponível para copiar.'); return }
+      navigator.clipboard.writeText(links.join('\n')).then(()=>alert('Links copiados para a área de transferência.'))
+    }
+
+    // Download current HTML (self-contained)
+    function downloadHTML(){
+      const doc = `<!doctype html>\n${document.documentElement.outerHTML}`;
+      const blob = new Blob([doc], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'referencias_trabalho.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+  </script>
+
+
+</body></html>
